@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java & OOP Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="custom-modal" class="modal-overlay">
+        <div class="modal-box">
+            <h3 id="modal-title">Uyarı</h3>
+            <p id="modal-message">Mesaj detayı...</p>
+            <button onclick="closeModal()">Tamam</button>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- 1. GİRİŞ EKRANI -->
+        <div id="login-screen" style="display: block;">
+            <h2>Java & OOP Yetenek Sınavı</h2>
+            <p class="subtitle">Sınav toplam 100 puan üzerinden değerlendirilir.</p>
+
+            <input type="text" id="username-input" placeholder="Kullanıcı Adınız..." autocomplete="off">
+
+            <select id="difficulty-select">
+                <option value="easy">Kolay Mod (12 Soru)</option>
+                <option value="medium">Orta Mod (10 Soru)</option>
+                <option value="hard">Zor Mod (8 Soru)</option>
+            </select>
+
+            <button class="main-btn" id="submit-login-btn">Sınava Başla</button>
+        </div>
+
+        <!-- 2. SORU EKRANI -->
+        <div id="quiz-screen" style="display: none;">
+            <div class="progress-container"><div id="progress-fill"></div></div>
+
+            <div class="info-bar">
+                <span id="player-name"></span>
+                <span id="live-score" style="color: var(--accent-green); font-weight: 800; font-size: 16px;">
+                    Puan: 0 <span id="combo-badge" style="display: none;">🔥 COMBO!</span>
+                </span>
+                <span id="question-counter">Soru: 1 / ?</span>
+            </div>
+
+            <div style="text-align: center;">
+                <span id="difficulty-badge" class="badge">Zorluk</span>
+                <span id="category-badge" class="badge cat">Kategori</span>
+            </div>
+
+            <div class="jokers-container">
+                <button id="joker-50-btn" class="joker-btn">🃏 %50</button>
+                <button id="joker-sogu-btn" class="joker-btn">🤖 Sogü</button>
+                <button id="joker-pass-btn" class="joker-btn">⏭️ Pas</button>
+            </div>
+
+            <div id="question-text" class="question-box"></div>
+            <div id="options-container" class="options-grid" style="display: none;"></div>
+            <input type="text" id="answer-input" placeholder="Cevabını yaz..." autocomplete="off">
+
+            <div id="feedback-msg" class="feedback"></div>
+
+            <button class="main-btn" id="submit-answer-btn">Cevapla</button>
+            <button class="main-btn" id="next-question-btn" style="display: none; background-color: #FFFFFF;">Sonraki Soru</button>
+        </div>
+
+        <!-- 3. SONUÇ EKRANI -->
+        <div id="result-screen" style="display: none;">
+            <h2>Sınav Sonuçları</h2>
+            <div class="score-card">
+                <div class="score-row"><span>Doğru:</span> <span id="score-correct">0</span></div>
+                <div class="score-row total-row"><span>Notun:</span> <span id="score-total">0 / 100</span></div>
+            </div>
+
+            <div class="leaderboard">
+                <h3>🏆 Liderlik Tablosu</h3>
+                <div class="leaderboard-tabs">
+                    <button id="tab-easy" class="tab-btn" onclick="showLeaderboard('easy')">Kolay</button>
+                    <button id="tab-medium" class="tab-btn" onclick="showLeaderboard('medium')">Orta</button>
+                    <button id="tab-hard" class="tab-btn" onclick="showLeaderboard('hard')">Zor</button>
+                </div>
+                <div id="leaderboard-list"></div>
+            </div>
+
+            <!-- Yeniden Oyna Butonu artık güvenli bölgede! -->
+            <button class="main-btn" id="play-again-btn" style="margin-top: 15px;">Yeniden Oyna</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
